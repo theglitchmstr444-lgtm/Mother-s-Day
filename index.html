@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Happy Mother's Day ❤️</title>
+
+  <!-- Google Font -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    *{
+      margin:0;
+      padding:0;
+      box-sizing:border-box;
+      font-family:'Poppins',sans-serif;
+    }
+
+    body{
+      height:100vh;
+      overflow:hidden;
+      background:linear-gradient(135deg,#ffb6c1,#ff69b4,#ffc0cb);
+      display:flex;
+      justify-content:center;
+      align-items:center;
+      position:relative;
+    }
+
+    /* Floating Flowers */
+    .flower{
+      position:absolute;
+      font-size:30px;
+      animation: float 10s linear infinite;
+      opacity:0.8;
+    }
+
+    .flower:nth-child(1){
+      left:10%;
+      animation-duration:8s;
+    }
+
+    .flower:nth-child(2){
+      left:25%;
+      animation-duration:12s;
+      animation-delay:2s;
+    }
+
+    .flower:nth-child(3){
+      left:50%;
+      animation-duration:10s;
+    }
+
+    .flower:nth-child(4){
+      left:75%;
+      animation-duration:14s;
+      animation-delay:1s;
+    }
+
+    .flower:nth-child(5){
+      left:90%;
+      animation-duration:9s;
+    }
+
+    @keyframes float{
+      0%{
+        transform:translateY(100vh) rotate(0deg);
+      }
+      100%{
+        transform:translateY(-120vh) rotate(360deg);
+      }
+    }
+
+    /* Main Card */
+    .card{
+      width:90%;
+      max-width:700px;
+      background:rgba(255,255,255,0.2);
+      backdrop-filter:blur(10px);
+      border-radius:25px;
+      padding:50px;
+      text-align:center;
+      color:white;
+      box-shadow:0 10px 30px rgba(0,0,0,0.2);
+
+      animation: openCard 2s ease;
+    }
+
+    @keyframes openCard{
+      0%{
+        transform:scale(0);
+        opacity:0;
+      }
+      100%{
+        transform:scale(1);
+        opacity:1;
+      }
+    }
+
+    h1{
+      font-size:55px;
+      margin-bottom:20px;
+      animation: glow 2s infinite alternate;
+    }
+
+    @keyframes glow{
+      from{
+        text-shadow:0 0 10px white;
+      }
+      to{
+        text-shadow:0 0 25px #fff;
+      }
+    }
+
+    p{
+      font-size:20px;
+      line-height:1.8;
+      margin-top:20px;
+    }
+
+    .heart{
+      font-size:60px;
+      margin-top:25px;
+      animation: heartbeat 1.2s infinite;
+    }
+
+    @keyframes heartbeat{
+      0%{
+        transform:scale(1);
+      }
+      50%{
+        transform:scale(1.2);
+      }
+      100%{
+        transform:scale(1);
+      }
+    }
+
+    .btn{
+      margin-top:30px;
+      padding:15px 35px;
+      border:none;
+      border-radius:50px;
+      background:white;
+      color:#ff1493;
+      font-size:18px;
+      cursor:pointer;
+      transition:0.3s;
+      font-weight:600;
+    }
+
+    .btn:hover{
+      transform:scale(1.1);
+      background:#ffe4ec;
+    }
+
+  </style>
+</head>
+
+<body>
+
+  <!-- Flowers -->
+  <div class="flower">🌸</div>
+  <div class="flower">🌺</div>
+  <div class="flower">🌷</div>
+  <div class="flower">💐</div>
+  <div class="flower">🌹</div>
+
+  <!-- Main Card -->
+  <div class="card">
+    <h1>Happy Mother's Day 🌸</h1>
+
+    <p>
+      Dear Mom,<br><br>
+      Thank you for always loving me, supporting me,
+      and making my life beautiful.<br>
+      You are my biggest blessing and my superhero forever. 💖
+    </p>
+
+    <div class="heart">❤️</div>
+
+    <button class="btn">Click here </button>
+  </div>
+<script>
+
+const button = document.querySelector(".btn");
+
+button.addEventListener("click", () => {
+
+    // Create magical text
+    const message = document.createElement("div");
+
+    message.innerHTML = "I LOVE YOU MOM ❤️";
+
+    message.style.position = "fixed";
+    message.style.top = "50%";
+    message.style.left = "50%";
+    message.style.transform = "translate(-50%, -50%)";
+    message.style.background = "#ff69b4";
+    message.style.color = "white";
+    message.style.padding = "25px 50px";
+    message.style.borderRadius = "25px";
+    message.style.fontSize = "35px";
+    message.style.fontWeight = "bold";
+    message.style.boxShadow = "0 0 40px pink";
+    message.style.zIndex = "9999";
+    message.style.animation = "pop 0.6s ease";
+
+    document.body.appendChild(message);
+
+    // Hearts & Flowers Splash
+    for(let i = 0; i < 40; i++){
+
+        const splash = document.createElement("div");
+
+        const emojis = ["🌸","💖","🌹","❤️","✨","🌺"];
+
+        splash.innerHTML = emojis[Math.floor(Math.random() * emojis.length)];
+
+        splash.style.position = "fixed";
+        splash.style.left = "50%";
+        splash.style.top = "50%";
+        splash.style.fontSize = "30px";
+        splash.style.zIndex = "9999";
+
+        const x = (Math.random() - 0.5) * 1000;
+        const y = (Math.random() - 0.5) * 1000;
+
+        splash.animate([
+            {
+                transform: "translate(0,0) scale(1)",
+                opacity: 1
+            },
+            {
+                transform: `translate(${x}px, ${y}px) scale(2)`,
+                opacity: 0
+            }
+        ], {
+            duration: 2500,
+            easing: "ease-out"
+        });
+
+        document.body.appendChild(splash);
+
+        setTimeout(() => {
+            splash.remove();
+        }, 2500);
+    }
+
+    setTimeout(() => {
+        message.remove();
+    }, 3000);
+
+});
+
+</script>
+</body>
+</html>
